@@ -1,0 +1,2 @@
+cases=D:\path\to\qca-cn
+python=python

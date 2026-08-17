@@ -44,6 +44,26 @@ python day03_fsQCA校准与充分性分析.py   # 任选一天运行
 - 模拟数据保存为 `dayXX_data.csv`（utf-8-sig 编码，Excel 可直接打开，仓库已附）；
 - 想换自己的数据：替换 CSV 读取部分，保持「条件列 + 结果列」结构即可，`qca_core` 的函数接口不变。
 
+## 配套 AI 助手 skill（qca-cn 助手）
+
+`skill/qca-cn/` 是一个 Claude Code / CodeBuddy / WorkBuddy 通用的 skill：装上后，用自然语言描述研究问题（或直接丢给它一份数据），助手会自动判断适用哪种 QCA 变体（csQCA / fsQCA / mvQCA / NCA / 面板动态 / 时间序列），给出样本规模建议与多模型组合策略，套用本仓库模板改写为可运行代码，跑完并用白话解读结果。
+
+### 安装（三步）
+
+1. 下载本仓库（Code → Download ZIP，或 `git clone`）并解压；
+2. 把 `skill/qca-cn` 文件夹复制到 skills 目录：
+   - Claude Code（Windows）：`C:\Users\你的用户名\.claude\skills\`
+   - CodeBuddy：`C:\Users\你的用户名\.codebuddy\skills\`
+   - WorkBuddy：`C:\Users\你的用户名\.workbuddy\skills\`
+   - macOS/Linux（Claude Code）：`~/.claude/skills/`
+3. 首次使用时，助手会询问代码库的存放位置，自动写入 `config.txt`，以后不用再问。
+
+### 使用示例
+
+- "我手头有 80 家企业 5 个条件的数据，想做组态分析，该用哪种 QCA？"
+- "这份问卷数据（xlsx）能做 fsQCA 吗？顺便看看有没有必要条件。"
+- "我的面板数据有 6 年，组态会不会随时间漂移？"
+
 ## 目录结构
 
 ```
@@ -52,7 +72,12 @@ qca-cn/
 ├── qca_core.py            # 核心算法库（校准/真值表/QM最小化/NCA/置换检验/绘图）
 ├── day01_*.py … day14_*.py  # 14 个教学脚本（固定随机种子，一键复现）
 ├── dayXX_data.csv 等       # 各案例模拟数据（脚本运行时也会自动重新生成）
-└── figs/                  # 全部输出图表（34 张，300 dpi）
+├── figs/                  # 全部输出图表（34 张，300 dpi）
+└── skill/qca-cn/          # QCA 组态分析助手 skill（复制到 skills 目录使用）
+    ├── SKILL.md           # 工作流主文件
+    ├── references/        # 变体选型 / 样本规模 / 组合策略 / 数据体检 / 案例索引
+    ├── scripts/数据体检.py  # 数据结构探针（csv/xlsx/dta）
+    └── config.示例.txt     # 首次使用时由助手自动生成 config.txt
 ```
 
 ## 声明
